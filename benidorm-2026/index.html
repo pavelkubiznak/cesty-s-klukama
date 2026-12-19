@@ -1,0 +1,390 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benidorm s klukama</title>
+<meta name="robots" content="noindex, nofollow"><!-- rodinný deník jen pro ty, kdo mají odkaz: nehledat ve vyhledávačích -->
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Deník z cesty: dny ve sloupci vedle zápisu (na mobilu nahoře), v každém dni video, úvod, jedna galerie a text. Barvy: mokrý mramor Opery, fjord, červené svetry kluků. */
+:root {
+  --bg: #f6f2ea;          /* vápno */
+  --paper: #ffffff;
+  --ink: #22201c;
+  --muted: #6d655a;
+  --line: #e4dccf;
+  --fjord: #1f5f8b;
+  --sweater: #c0512f;
+  --stage: #14120f;       /* pozadí za fotkou v galerii, v obou režimech tmavé */
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --step-0: 1.125rem;
+  --step-lead: clamp(1.2rem, 1.05rem + .6vw, 1.45rem);
+  --step-2: clamp(1.5rem, 1.15rem + 1.4vw, 2rem);
+  --step-3: clamp(2.6rem, 1.6rem + 5vw, 4.6rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #13110f; --paper: #1d1a16; --ink: #eee8de; --muted: #ada291; --line: #363027;
+    --fjord: #86b9dd; --sweater: #ec8a5f; --stage: #0c0b09; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #13110f; --paper: #1d1a16; --ink: #eee8de; --muted: #ada291; --line: #363027;
+  --fjord: #86b9dd; --sweater: #ec8a5f; --stage: #0c0b09; color-scheme: dark;
+}
+[hidden] { display: none !important; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--step-0)/1.65 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 40px 72px; display: grid; gap: 40px; }
+main { display: grid; gap: 40px; min-width: 0; }
+/* počítač: vlevo sloupec dnů, vpravo nadpis, zápis a patička */
+@media (min-width: 880px) {
+  .wrap { grid-template-columns: 13rem minmax(0, 1fr); column-gap: 48px; }
+  .wrap > header, main, .wrap > footer { grid-column: 2; }
+}
+.col { max-width: 40rem; margin: 0 auto; width: 100%; min-width: 0; }
+
+header { display: grid; gap: 10px; }
+.kicker { font: 700 .8rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--sweater); }
+h1 { font: 800 var(--step-3)/.95 var(--display); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.who { color: var(--muted); margin: 4px 0 0; font-size: 1.05rem; }
+
+/* dny: na mobilu dva sloupce pod nadpisem, na počítači jeden sloupec vlevo */
+.days { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.days a, .days span {
+  display: grid; gap: 2px; align-content: start; padding: 10px 14px; border-radius: 10px; text-decoration: none;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink); min-width: 0;
+}
+.days b { font: 700 .95rem/1.2 var(--display); }
+.days small { font: 500 .8rem/1.25 var(--display); color: var(--muted); }
+.days a:hover { border-color: var(--fjord); }
+.days a[aria-current="page"] { background: var(--fjord); border-color: var(--fjord); color: var(--bg); }
+.days a[aria-current="page"] small { color: var(--bg); opacity: .85; }
+/* dny, které teprve přijdou: šedé, čárkovaný rámeček, nedají se otevřít */
+.days .soon { border-style: dashed; background: transparent; color: var(--muted); }
+.days .soon b { font-weight: 500; }
+.days .soon.today { border-color: var(--sweater); }
+.days a:focus-visible, button:focus-visible { outline: 3px solid var(--fjord); outline-offset: 2px; }
+@media (min-width: 880px) {
+  .days { grid-column: 1; grid-row: 2 / span 2; align-self: start; position: sticky; top: 24px; grid-template-columns: 1fr; }
+}
+
+.entry { display: grid; gap: 40px; }
+.entry-head { display: grid; gap: 8px; }
+.date { font: 700 .8rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+h2 { font: 700 var(--step-2)/1.15 var(--display); letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.entry-head h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); font-weight: 800; }
+.lead { font-size: var(--step-lead); line-height: 1.55; margin-block: 0; }
+.label { font: 700 .8rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+  display: flex; align-items: center; gap: 12px; margin: 0; }
+.label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* video: přehrávač YouTube, dokud tam není odkaz, jen náhled */
+.film { display: grid; gap: 10px; }
+.film-frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: #000; border-radius: 8px; overflow: hidden; }
+.film-frame iframe, .film-frame img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.film-frame img { opacity: .8; }
+.film-soon {
+  position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); display: grid; gap: 4px; color: #fff;
+  background: rgba(10, 14, 18, .75); border-radius: 10px; padding: 12px 16px;
+  font: 700 clamp(1.05rem, .9rem + .8vw, 1.35rem)/1.2 var(--display);
+}
+.film-soon small { font: 500 .95rem/1.4 var(--display); opacity: .85; }
+.film-cap { font: 500 1rem/1.4 var(--display); color: var(--muted); margin: 0; }
+
+/* galerie: velká fotka a pás náhledů pod ní */
+.gal { display: grid; gap: 10px; min-width: 0; }
+.gal-stage { position: relative; aspect-ratio: 3 / 2; max-width: 100%; background: var(--stage); border-radius: 8px; overflow: hidden; }
+.gal-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+.gal-nav {
+  position: absolute; top: 50%; translate: 0 -50%; width: 48px; height: 48px; border-radius: 50%; border: 0;
+  background: rgba(10, 14, 18, .55); color: #fff; font: 700 1.4rem/1 var(--display); cursor: pointer;
+}
+.gal-nav:hover { background: rgba(10, 14, 18, .8); }
+.gal-prev { left: 10px; } .gal-next { right: 10px; }
+.gal-count, .gal-full {
+  position: absolute; bottom: 10px; font: 600 .85rem/1 var(--display); color: #fff;
+  background: rgba(10, 14, 18, .6); border-radius: 999px; padding: 8px 12px; font-variant-numeric: tabular-nums;
+}
+.gal-count { left: 10px; }
+.gal-full { right: 10px; border: 0; cursor: pointer; }
+.gal-cap { font: 500 1rem/1.4 var(--display); color: var(--muted); margin: 0; min-height: 1.4em; }
+.gal-strip { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; scroll-behavior: smooth; scrollbar-width: thin; }
+.gal-strip button { flex: none; padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; opacity: .7; }
+.gal-strip button:hover { opacity: 1; }
+.gal-strip button[aria-current="true"] { border-color: var(--sweater); opacity: 1; }
+.gal-strip img { display: block; height: 64px; width: auto; border-radius: 4px; background: var(--line); }
+@media (prefers-reduced-motion: reduce) { .gal-strip { scroll-behavior: auto; } }
+
+/* text */
+.text-block { display: grid; gap: 48px; }
+section { display: grid; gap: 16px; }
+p { margin: 0; }
+.text { display: grid; gap: 1em; }
+blockquote { margin: 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--sweater); font-style: italic; }
+.next { border-top: 1px solid var(--line); padding-top: 24px; color: var(--muted); }
+.next b { color: var(--ink); }
+
+footer { color: var(--muted); font: 500 .95rem/1.5 var(--display); text-align: center; }
+
+/* fotka přes celou obrazovku */
+.viewer {
+  position: fixed; inset: 0; z-index: 20; background: rgba(6, 9, 12, .97); display: grid;
+  grid-template-rows: auto 1fr auto; color: #f1f4f6;
+  padding: env(safe-area-inset-top, 0px) max(8px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(8px, env(safe-area-inset-left, 0px));
+}
+.viewer .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 4px; font: 500 .95rem/1.3 var(--display); }
+.viewer .stage { position: relative; min-height: 0; }
+.viewer .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.viewer .nav { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px 12px; gap: 12px; font-variant-numeric: tabular-nums; }
+.viewer button {
+  font: 600 1rem/1 var(--display); color: #f1f4f6; background: rgba(255,255,255,.12);
+  border: 0; border-radius: 999px; padding: 12px 18px; cursor: pointer; flex: none;
+}
+.viewer button:hover { background: rgba(255,255,255,.22); }
+.viewer button:focus-visible { outline: 3px solid #86b9dd; outline-offset: 2px; }
+.zpet { font: 600 .95rem/1 var(--display); color: var(--fjord); text-decoration: none; margin-bottom: 14px; }
+
+.film-frame video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+/* nákres dne: vlastní SVG bez mapového podkladu, funguje bez internetu */
+:root { --more: #d9e9f1; --pisek: #efe4cf; --afrika: #e6dccb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --more: #16232b; --pisek: #3a3128; --afrika: #2e2822; } }
+:root[data-theme="dark"] { --more: #16232b; --pisek: #3a3128; --afrika: #2e2822; }
+.mapa { display: grid; gap: 14px; }
+.nakres { width: 100%; height: auto; display: block; font-family: var(--display); }
+.sk-more { fill: var(--more); }
+.sk-zeme { fill: var(--pisek); stroke: var(--muted); stroke-width: 1; stroke-linejoin: round; }
+.sk-afrika { fill: var(--afrika); stroke: var(--muted); stroke-width: 1; stroke-linejoin: round; stroke-dasharray: 3 3; }
+.sk-zeme-jm { fill: var(--muted); font: 600 15px var(--display); letter-spacing: .14em; opacity: .75; }
+.sk-more-jm { fill: var(--fjord); font: italic 500 15px var(--body); opacity: .7; }
+.sk-mesto { fill: var(--muted); font: italic 500 13px var(--display); }
+.sk-meritko path, .sk-sever path { stroke: var(--muted); stroke-width: 2; fill: none; }
+.sk-meritko text, .sk-sever text { fill: var(--muted); font: 600 12px var(--display); }
+.sk-cesta { fill: none; stroke: var(--sweater); stroke-width: 3; stroke-dasharray: 7 6; stroke-linecap: round; }
+.sk-dum-okoli { fill: var(--fjord); opacity: .2; }
+.sk-dum { fill: var(--fjord); stroke: var(--paper); stroke-width: 1.5; stroke-linejoin: round; }
+.sk-letiste { fill: var(--muted); stroke: var(--paper); stroke-width: 2; }
+.sk-vylet { fill: var(--sweater); stroke: var(--paper); stroke-width: 2; }
+.sk-znak { fill: #fff; font: 13px system-ui, sans-serif; }
+.sk-cislo { fill: #fff; font: 700 13px var(--display); }
+.sk-popis { fill: var(--ink); font: 600 16px var(--display); paint-order: stroke; stroke: var(--pisek); stroke-width: 4px; stroke-linejoin: round; }
+.sk-let { fill: var(--ink); font: 600 17px var(--display); }
+.mapa-seznam { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.mapa-seznam li { display: flex; gap: 10px; align-items: baseline; font: 500 .95rem/1.35 var(--display); }
+.mapa-seznam li > i { flex: none; width: 1.6em; height: 1.6em; border-radius: 50%; display: grid; place-items: center;
+  font: normal 700 .75rem/1 var(--display); color: #fff; background: var(--m, var(--sweater)); }
+.mapa-seznam li > div { flex: 1; display: flex; flex-wrap: wrap; column-gap: 10px; }
+.mapa-seznam li span { color: var(--muted); margin-left: auto; white-space: nowrap; }
+.mapa-seznam q { quotes: "„" "“" "‚" "‘"; flex-basis: 100%; font: italic 400 1rem/1.45 var(--body); color: var(--muted); margin-top: 2px; }
+.m-bydlení { --m: var(--fjord); } .m-letiště { --m: var(--muted); }
+.zpet { font: 600 .95rem/1 var(--display); color: var(--fjord); text-decoration: none; margin-bottom: 14px; }
+/* Pavlův zápis z blogu */
+.blog { display: grid; gap: 0; }
+.blog h3 { font: 700 var(--step-2)/1.15 var(--display); margin: 14px 0 6px; text-wrap: balance; }
+.blog h4 { font: 700 1.05rem/1.3 var(--display); margin: 1.2em 0 0; }
+.blog p:not(.label) { margin: .7em 0 0; }
+.blog ul { margin: .6em 0 0; padding-left: 1.3em; }
+.blog li { margin: .15em 0; }
+</style>
+
+<div class="wrap">
+  <header class="col">
+    <a class="zpet" href="../">← Cesty s klukama</a>
+    <span class="kicker">Deník z dovolené · 18. 12. 2026 – 1. 1. 2027</span>
+    <h1>Benidorm s klukama</h1>
+    <p class="who">Pavel, Šárka, Máťa a Tomík. Vánoce a Silvestr na Costa Blance: každý den video, fotky a tátův zápis.</p>
+  </header>
+
+  <nav class="days" id="days" aria-label="Dny"></nav>
+
+  <main>
+    <p class="lead col" id="zatim">První dny přibudou brzy. Zatím jsme dorazili do Benidormu a zabydlujeme se ve 22. patře.</p>
+  </main>
+
+  <footer class="col">Benidorm · 18. 12. 2026 – 1. 1. 2027 · Pavel, Šárka, Máťa a Tomík</footer>
+</div>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Fotka">
+  <div class="bar"><span id="v-cap"></span><button id="v-close">Zavřít</button></div>
+  <div class="stage" id="v-stage"><img id="v-img" alt=""></div>
+  <div class="nav"><button id="v-prev">← Předchozí</button><span id="v-count"></span><button id="v-next">Další →</button></div>
+</div>
+
+<script>
+const entries = [...document.querySelectorAll(".entry")];
+const days = document.getElementById("days");
+const thumb = src => src.replace(/\/([^/]+)$/, "/nahled/$1");
+
+// dny, které teprve přijdou: v navigaci šedě „brzy“. Když den dostane zápis, smazat ho odsud.
+const COMING = [
+  ["2026-12-18", "Pá 18. 12.", "Odlet a příjezd do Intempa"],
+  ["2026-12-19", "So 19. 12.", ""],
+  ["2026-12-20", "Ne 20. 12.", ""],
+  ["2026-12-21", "Po 21. 12.", ""],
+  ["2026-12-22", "Út 22. 12.", ""],
+  ["2026-12-23", "St 23. 12.", ""],
+  ["2026-12-24", "Čt 24. 12.", "Štědrý den"],
+  ["2026-12-25", "Pá 25. 12.", ""],
+  ["2026-12-26", "So 26. 12.", ""],
+  ["2026-12-27", "Ne 27. 12.", ""],
+  ["2026-12-28", "Po 28. 12.", ""],
+  ["2026-12-29", "Út 29. 12.", ""],
+  ["2026-12-30", "St 30. 12.", ""],
+  ["2026-12-31", "Čt 31. 12.", "Silvestr"],
+  ["2027-01-01", "Pá 1. 1.", "Cesta domů"],
+];
+const now = new Date();
+const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+// navigace: hotové dny jako odkazy, pak dny, které přijdou, šedě
+for (const e of entries) {
+  const a = document.createElement("a");
+  a.href = `#${e.id}`;
+  a.innerHTML = `<b>${e.dataset.short}</b><small>${e.dataset.title}</small>`;
+  days.append(a);
+}
+for (const [date, short, title] of COMING) {
+  const span = document.createElement("span");
+  span.className = date === today ? "soon today" : "soon";
+  span.innerHTML = `<b>${short}</b><small>${title} </small>`;
+  days.append(span);
+}
+
+// video z YouTube: z odkazu v data-youtube vezme číslo videa; bez odkazu jen náhled
+const youtubeId = s => (s.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/) || s.match(/^([\w-]{11})$/) || [])[1];
+function setupFilm(entry) {
+  const film = entry.querySelector(".film");
+  if (!film) return;
+  const frame = film.querySelector(".film-frame");
+  const id = youtubeId(film.dataset.youtube.trim());
+  if (id) {
+    frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${film.dataset.title}"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  } else if (film.dataset.src) {
+    frame.innerHTML = `<video controls preload="none" playsinline poster="${film.dataset.poster}" src="${film.dataset.src}"></video>`;
+  } else {
+    frame.innerHTML = `<img src="${film.dataset.poster}" alt=""><span class="film-soon">Video brzy<small>Přidáme ho sem, až bude na YouTube.</small></span>`;
+  }
+}
+
+// galerie: velká fotka, šipky, náhledy pod ní, klepnutím přes celou obrazovku
+function setupGallery(gal) {
+  const photos = JSON.parse(gal.querySelector(".gal-data").textContent);
+  gal.insertAdjacentHTML("beforeend", `
+    <div class="gal-stage">
+      <img alt="">
+      <button class="gal-nav gal-prev" aria-label="Předchozí fotka">‹</button>
+      <button class="gal-nav gal-next" aria-label="Další fotka">›</button>
+      <span class="gal-count"></span>
+      <button class="gal-full">Zvětšit</button>
+    </div>
+    <p class="gal-cap"></p>
+    <div class="gal-strip" role="list"></div>`);
+  const img = gal.querySelector(".gal-stage > img");
+  const cap = gal.querySelector(".gal-cap");
+  const count = gal.querySelector(".gal-count");
+  const strip = gal.querySelector(".gal-strip");
+  photos.forEach(([src, c, alt], i) => {
+    const b = document.createElement("button");
+    b.setAttribute("role", "listitem");
+    b.setAttribute("aria-label", `Fotka ${i + 1}: ${c}`);
+    b.innerHTML = `<img src="${thumb(src)}" alt="" loading="lazy">`;
+    b.addEventListener("click", () => show(i));
+    strip.append(b);
+  });
+  let at = 0;
+  function show(i) {
+    at = (i + photos.length) % photos.length;
+    const [src, c, alt] = photos[at];
+    img.src = src;
+    img.alt = alt;
+    cap.textContent = c;
+    count.textContent = `${at + 1} / ${photos.length}`;
+    strip.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === at ? "true" : "false"));
+    const t = strip.children[at];
+    strip.scrollLeft = t.offsetLeft - strip.clientWidth / 2 + t.clientWidth / 2;
+    for (const k of [at + 1, at - 1]) new Image().src = photos[(k + photos.length) % photos.length][0];
+  }
+  gal.querySelector(".gal-prev").addEventListener("click", () => show(at - 1));
+  gal.querySelector(".gal-next").addEventListener("click", () => show(at + 1));
+  const full = () => openViewer(photos, at, i => show(i));
+  img.addEventListener("click", full);
+  gal.querySelector(".gal-full").addEventListener("click", full);
+  swipe(gal.querySelector(".gal-stage"), d => show(at + d));
+  show(0);
+}
+
+function swipe(el, go) {
+  let x0 = null;
+  el.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  el.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+    x0 = null;
+  });
+}
+
+// prohlížení přes celou obrazovku
+const viewer = document.getElementById("viewer");
+const vImg = document.getElementById("v-img");
+let vPhotos = [], vAt = 0, vSync = null, opener = null;
+function vShow(i) {
+  vAt = (i + vPhotos.length) % vPhotos.length;
+  const [src, c, alt] = vPhotos[vAt];
+  vImg.src = src;
+  vImg.alt = alt;
+  document.getElementById("v-cap").textContent = c;
+  document.getElementById("v-count").textContent = `${vAt + 1} / ${vPhotos.length}`;
+  vSync && vSync(vAt);
+}
+function openViewer(photos, i, sync) {
+  opener = document.activeElement;
+  vPhotos = photos; vSync = sync;
+  vShow(i);
+  viewer.hidden = false;
+  document.body.style.overflow = "hidden";
+  document.getElementById("v-close").focus();
+}
+function closeViewer() { viewer.hidden = true; document.body.style.overflow = ""; opener && opener.focus && opener.focus(); }
+document.getElementById("v-close").addEventListener("click", closeViewer);
+document.getElementById("v-prev").addEventListener("click", () => vShow(vAt - 1));
+document.getElementById("v-next").addEventListener("click", () => vShow(vAt + 1));
+document.getElementById("v-stage").addEventListener("click", e => { if (e.target.id === "v-stage") closeViewer(); });
+swipe(document.getElementById("v-stage"), d => vShow(vAt + d));
+document.addEventListener("keydown", e => {
+  if (viewer.hidden) return;
+  if (e.key === "Escape") closeViewer();
+  if (e.key === "ArrowLeft") vShow(vAt - 1);
+  if (e.key === "ArrowRight") vShow(vAt + 1);
+});
+
+entries.forEach(setupFilm);
+document.querySelectorAll(".gal").forEach(setupGallery);
+
+// co ukázat: zápis dne podle odkazu, jinak poslední hotový den
+function route(jump) {
+  const id = location.hash.slice(1);
+  const show = entries.find(e => e.id === id) || entries[0];
+  if (!show) return; // zatím žádný hotový den
+  entries.forEach(e => {
+    // odcházím ze dne: znovunačtením přehrávače se video zastaví
+    if (e !== show && !e.hidden) { e.querySelectorAll("iframe").forEach(f => { f.src = f.src; }); e.querySelectorAll("video").forEach(v => v.pause()); }
+    e.hidden = e !== show;
+  });
+  days.querySelectorAll("a").forEach(a => a.setAttribute("aria-current", a.hash === `#${show.id}` ? "page" : "false"));
+  if (jump) window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", () => route(true));
+route(false);
+if (entries.length) document.getElementById("zatim").hidden = true;
+</script>
